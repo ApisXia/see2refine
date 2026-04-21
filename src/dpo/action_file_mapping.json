@@ -1,0 +1,26 @@
+{
+  "eye": {
+    "openai1": "out/sft_stage_action_designs/eyes/actions_gpt-4-1-filtered.jsonl",
+    "openai2": "out/sft_stage_action_designs/eyes/actions_gpt-4-1_2-filtered.jsonl",
+    "haiku1": "out/sft_stage_action_designs/eyes/actions_claude_3_5_haiku_latest-filtered.jsonl",
+    "haiku2": "out/sft_stage_action_designs/eyes/actions_claude_3_5_haiku_latest_2-filtered-unique.jsonl",
+    "qwen1": "out/sft_stage_action_designs/eyes/actions_Qwen_Qwen3-235B-A22B-Instruct-2507-filtered.jsonl",
+    "qwen2": "out/sft_stage_action_designs/eyes/actions_Qwen_Qwen3-235B-A22B-Instruct-2507_2-filtered.jsonl"
+  },
+  "arm": {
+    "openai1": "out/sft_stage_action_designs/arm/actions_gpt-4-1.jsonl",
+    "openai2": "out/sft_stage_action_designs/arm/actions_gpt-4-1_2.jsonl",
+    "haiku1": "out/sft_stage_action_designs/arm/actions_claude_3_5_haiku_latest.jsonl",
+    "haiku2": "out/sft_stage_action_designs/arm/actions_claude_3_5_haiku_latest_2.jsonl",
+    "qwen1": "out/sft_stage_action_designs/arm/actions_Qwen_Qwen3-235B-A22B-Instruct-2507.jsonl",
+    "qwen2": "out/sft_stage_action_designs/arm/actions_Qwen_Qwen3-235B-A22B-Instruct-2507_2.jsonl"
+  },
+  "lightbar": {
+    "openai1": "out/sft_stage_action_designs/lightbar/actions_gpt-4-1_1.jsonl",
+    "openai2": "out/sft_stage_action_designs/lightbar/actions_gpt-4-1_2.jsonl",
+    "openai3": "out/sft_stage_action_designs/lightbar/actions_gpt-4-1_3.jsonl",
+    "openai4": "out/sft_stage_action_designs/lightbar/actions_gpt-4-1_4.jsonl",
+    "haiku1": "out/sft_stage_action_designs/lightbar/actions_claude_3_5_haiku_latest_1.jsonl",
+    "haiku2": "out/sft_stage_action_designs/lightbar/actions_claude_3_5_haiku_latest_2.jsonl"
+  }
+}

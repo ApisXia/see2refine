@@ -1,0 +1,42 @@
+[
+  {
+    "intention": "Send intention",
+    "description": "You are a pedestrian waiting for an autonomous taxi on the right roadside among a crowd of people also waiting for taxis (please imagine that scenario). You notice a taxi approaching you with its eHMI displaying some actions.",
+    "check": 1
+  },
+  {
+    "intention": "Status report",
+    "description": "You are a student approaching a crosswalk near a park with other pedestrians (please imagine that scenario). A stopped autonomous vehicle is positioned just before the crosswalk with its eHMI displaying some actions.",
+    "check": 1
+  },
+  {
+    "intention": "Require help",
+    "description": "You are a passerby noticing a delivery robot trapped by a pile of boxes (or possibly pushed). The eHMI on the robot is displaying some actions.",
+    "check": 1
+  },
+  {
+    "intention": "Refuse help",
+    "description": "You are a passerby who notices a fragile and expensive delivery robot stuck in the snow due to its low wheels. As you consider offering assistance, the eHMI on the robot is displaying some actions.",
+    "check": 1
+  },
+  {
+    "intention": "Pedestrian Blind Spot Alert",
+    "description": "You are a pedestrian walking toward an intersection near an autonomous vehicle. However, a building blocks your view to the left. You notice the eHMI on the vehicle is displaying some actions.",
+    "check": 1
+  },
+  {
+    "intention": "Driver Blind Spot Warning",
+    "description": "You are a bus driver approaching an intersection with no traffic lights. Your view to the right is obstructed by a building. A stopped autonomous vehicle at the scene equipped with eHMI is displaying some actions.",
+    "check": 1
+  },
+  {
+    "intention": "Targeted Identification",
+    "description": "You are one of three individuals standing in a crowded area, and a delivery robot approaches with a package. You notice the eHMI on the robot is displaying some actions.",
+    "check": 1
+  },
+  {
+    "intention": "Broadcast Communication",
+    "description": "You are at a crowded square where a delivery robot carrying a package is moving through. You notice the eHMI on the robot is displaying some actions.",
+    "check": 1
+  }
+]

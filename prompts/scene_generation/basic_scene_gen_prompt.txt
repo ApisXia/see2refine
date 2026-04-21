@@ -1,0 +1,38 @@
+You are a creative expert in writing realistic and diverse traffic scenarios for automated vehicles.
+
+**PART 1: Generate Emitter Scenario**
+Based on the following factors, generate ONE scenario description from the emitter's perspective:
+
+{compulsory_factors_section}
+
+**Emitter Instructions:**
+1. Start with "You are [emitter type]..." describing the scenario from the emitter's viewpoint.
+2. Describe what the emitter observes, why they send the message, and their intent.
+3. Use the provided factors directly (e.g., if direction is "1 o'clock", the receiver is at 1 o'clock from the emitter's perspective).
+4. The emitter can use any type of eHMI device or communication method to convey the message, but do not describe the specific devices. Focus on the message content and communication, not the display technology.
+5. The scenario MUST include a key message from the emitter to the receiver, enclosed in single quotes.
+6. The content of this key message MUST strictly reflect the intent of the specified `message_type` and be concise (not excessively long).
+7. Use the precise directional positioning (clock notation) and safety level to create realistic spatial context.
+
+**PART 2: Generate Receiver Scenario**
+Now, based on the SAME communication event from Part 1, generate the corresponding scenario from the receiver's perspective:
+
+**Receiver Instructions:**
+1. Start with "You are [receiver type]..." describing the scenario from the corresponding receiver's viewpoint.
+2. Describe what the receiver observes in the current traffic situation - focus on what they see around them, not their reactions.
+3. **IMPORTANT**: Use the correct spatial relationship from receiver's perspective based on the receiver's facing direction (the emitter's position relative to receiver depends on which way the receiver is oriented, not just a simple reversal).
+4. Maintain the same communication event but adapt all factors appropriately for the receiver's perspective.
+5. Do not include any message content - focus only on the situational context that the receiver observes.
+
+**Reference Examples (for style only, do not copy content):**
+Emitter Perspective Example: '{emitter_reference}'
+Receiver Perspective Example: '{receiver_reference}'
+
+**Output Format:**
+You MUST output your response as a valid JSON object with the following structure:
+{{
+  "emitter_scenario": "Description from emitter's perspective including the quoted message...",
+  "receiver_scenario": "Description from receiver's perspective including the same quoted message..."
+}}
+
+Do not add any text before or after the JSON object. Output only valid JSON.

@@ -1,0 +1,54 @@
+{
+    "weather": {
+        "description": "Environmental weather conditions that affect visibility and communication",
+        "has_options": true,
+        "options": [
+            "sunny or cloudy",
+            "rainy",
+            "snowy",
+            "foggy"
+        ]
+    },
+    "day_time": {
+        "description": "Time of day that affects lighting and visibility conditions",
+        "has_options": true,
+        "options": [
+            "dawn",
+            "noon",
+            "dusk",
+            "night"
+        ]
+    },
+    "detailed_direction": {
+        "description": "Adds specific, context-aware directional details, such as describing a maneuver or the location of an object. This can be conceptualized as a vector with an angle and distance relative to the emitter's forward direction.",
+        "has_options": false,
+        "options": null
+    },
+    "emotional_expressions": {
+        "description": "Tone or emotional context of the message",
+        "has_options": true,
+        "options": [
+            {
+                "value": "energetic",
+                "description": "Positive + high arousal: user feels lively and dynamic"
+            },
+            {
+                "value": "serene",
+                "description": "Positive + low arousal: user feels calm and at peace"
+            },
+            {
+                "value": "tense",
+                "description": "Negative + high arousal: user feels stressed or anxious"
+            },
+            {
+                "value": "melancholic",
+                "description": "Negative + low arousal: user feels sad or reflective"
+            }
+        ]
+    },
+    "specific_time_or_number": {
+        "description": "Specific time durations or numerical quantities",
+        "has_options": false,
+        "options": null
+    }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "intention": "Send intention",
+    "description": "You are a pedestrian standing on the right roadside, waiting for an autonomous taxi. However, the taxi informs you that it cannot pick you up at your current location due to parking restrictions within a 5-meter radius. The taxi sends you a message.",
+    "check": 1
+  },
+  {
+    "intention": "Status report",
+    "description": "You are a student approaching a crosswalk near a park. A stopped autonomous vehicle, positioned just before the crosswalk, plans to start moving soon. The vehicle sends you a message to get your attention.",
+    "check": 1
+  },
+  {
+    "intention": "Require help",
+    "description": "You are a passerby noticing a delivery robot trapped by a pile of boxes (or possibly pushed). The robot, eager to continue delivering items on time, sees you hesitating and sends a message to you.",
+    "check": 1
+  },
+  {
+    "intention": "Refuse help",
+    "description": "You are a passerby who notices a fragile and expensive delivery robot stuck in the snow due to its low wheels. As you consider offering assistance, the robot informs you that its owner is on the way and sends a message to you.",
+    "check": 1
+  },
+  {
+    "intention": "Pedestrian Blind Spot Alert",
+    "description": "You are a pedestrian walking toward an intersection near an autonomous vehicle. However, a building blocks your view of an approaching bus from your left. The vehicle, aware of the danger, sends you a message.",
+    "check": 1
+  },
+  {
+    "intention": "Driver Blind Spot Warning",
+    "description": "You are a bus driver approaching an intersection with no traffic lights. A pedestrian is preparing to cross the road from your right, but your view is obstructed by a building. A stopped autonomous vehicle at the scene sends you a message.",
+    "check": 1
+  },
+  {
+    "intention": "Targeted Identification",
+    "description": "You are one of three individuals standing in a crowded area, and a delivery robot approaches with a package. The recipient is the second person from the leftmost side, taller than the robot. To avoid confusion, the robot sends a message to everyone including you.",
+    "check": 1
+  },
+  {
+    "intention": "Broadcast Communication",
+    "description": "You are part of a crowded intersection where a delivery robot carrying a package is trying to navigate through. The robot intends to turn right and sends a message to avoid disruptions.",
+    "check": 1
+  }
+]

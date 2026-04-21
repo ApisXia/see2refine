@@ -1,0 +1,32 @@
+You are evaluating the similarity between an intended message and an interpreted message from an eHMI (external Human-Machine Interface) interaction.
+
+**Task:** Compare the intended message (ground truth) with the interpreted message (what the VLM guessed) and provide a similarity score.
+
+**Scoring Criteria:**
+Focus on the main meaning and urgency level:
+1. **Main Action Similarity**: Do both messages convey the same core action/intention? (e.g., yielding, stopping, proceeding, waiting, warning)
+2. **Urgency Level**: Do both messages show similar urgency or immediacy?
+3. **Overall Meaning Alignment**: Do the messages fundamentally communicate the same thing to a traffic participant?
+
+**Score Range:** [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+
+**Scoring Guidelines:**
+- **1.0**: Perfect match - same action, same urgency, same meaning
+- **0.8-0.9**: Very similar - same action, minor differences in urgency or detail
+- **0.6-0.7**: Similar - same general category but different specifics or urgency
+- **0.4-0.5**: Partially similar - related actions but different intentions or urgency
+- **0.2-0.3**: Weakly similar - different actions but same general context
+- **0.0-0.1**: No similarity - completely different meanings or opposite intentions
+
+**Input:**
+- Intended Message: "{intended_message}"
+- Interpreted Message: "{interpreted_message}"
+
+**Output Format:**
+Provide only a JSON object with the similarity score and brief explanation:
+```json
+{
+  "similarity_score": 0.X,
+  "explanation": "Brief explanation focusing on action similarity and urgency alignment"
+}
+```

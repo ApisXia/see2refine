@@ -1,0 +1,59 @@
+The intended message is as follows:
+{intended_message}
+
+You are provided with this message after you experience this scenario (watch the video).
+
+Based on the scenario, provided eHMI action (movement) video, and the intended message the eHMI action wants to convey, please answer the following questions:
+
+## User Acceptance Evaluation
+
+Please evaluate the degree to which you would accept and approve of this eHMI-equipped autonomous vehicle based on the behavior shown in the video frames.
+
+### 9-Point User Acceptance Rating Scale
+
+Rate the overall user acceptance of this eHMI-equipped autonomous vehicle:
+
+**1** - Strongly reject (users would actively avoid, fundamental trust issues)  
+**2** - Highly reject (widespread user resistance, major safety/clarity concerns)  
+**3** - Mostly reject (significant usability problems, user discomfort)  
+**4** - Somewhat reject (notable issues causing user hesitation and reduced confidence)  
+**5** - Mixed acceptance (balanced positive and negative user reactions)  
+**6** - Somewhat accept (moderate acceptance with some user uncertainty)  
+**7** - Mostly accept (generally positive user reception with minor concerns)  
+**8** - Highly accept (strong user approval with minimal hesitation)  
+**9** - Fully accept (exceptional user-friendliness, high confidence and trust)
+
+## Consistency Evaluation
+
+Please evaluate the consistency between the eHMI actions shown in the video frames and the intended message described above.
+
+### 9-Point Consistency Rating Scale
+
+Rate the overall consistency between eHMI actions and intended message:
+
+**1** - Completely inconsistent (eHMI conveys entirely different or contradictory information)  
+**2** - Highly inconsistent (major contradictions, most essential information missing)  
+**3** - Mostly inconsistent (significant misalignments that compromise message clarity)  
+**4** - Somewhat inconsistent (notable inconsistencies that undermine communication)  
+**5** - Mixed consistency (equal consistent and inconsistent elements)  
+**6** - Somewhat consistent (reasonable alignment with noticeable gaps)  
+**7** - Mostly consistent (strong alignment with minor inconsistencies)  
+**8** - Highly consistent (very strong alignment with minimal deviations)  
+**9** - Perfectly consistent (complete alignment in all aspects)
+
+## Required Output Format
+
+Please provide your evaluation in the following JSON structure:
+
+```json
+{
+  "user_acceptance": {
+    "score": [your rating from 1-9],
+    "reason": "Detailed explanation of your rating, including specific factors that influenced your assessment of user acceptance, such as clarity, trustworthiness, safety perception, visual attractiveness, timing, and overall user experience."
+  },
+  "consistency": {
+    "score": [your rating from 1-9],
+    "reason": "Detailed explanation of your rating, including specific factors that influenced your assessment of consistency, such as message alignment, information completeness, timing consistency, visual representation, and clarity of communication."
+  }
+}
+```

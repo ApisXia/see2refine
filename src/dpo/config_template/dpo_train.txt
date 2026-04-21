@@ -1,0 +1,45 @@
+### model
+model_name_or_path: {model_name_or_path}
+trust_remote_code: true
+
+### method
+stage: dpo
+do_train: true
+finetuning_type: lora
+lora_rank: 8
+lora_target: q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj
+
+### dataset
+dataset_dir: {dataset_dir}/
+dataset: {exp_name}_train
+template: qwen
+cutoff_len: 2048
+overwrite_cache: true
+preprocessing_num_workers: 16
+dataloader_num_workers: 4
+
+### output
+output_dir: ft_saves/{exp_name}/dpo_lora/{model_name_sanitized}/
+logging_steps: 25
+save_steps: 400
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: false
+report_to: wandb  # choices: [none, wandb, tensorboard, swanlab, mlflow]
+run_name: {exp_name}
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 5.0e-6
+num_train_epochs: 2.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+ddp_timeout: 180000000
+resume_from_checkpoint: null
+
+### dpo
+pref_beta: 0.2
+pref_loss: sigmoid  # choices: [sigmoid, hinge, ipo, kto_pair]
+pref_ftx: 0.01

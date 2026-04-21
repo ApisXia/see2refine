@@ -1,0 +1,14 @@
+[
+  {
+    "type": "eyes",
+    "description": "A mechanical eye installed on the front of autonomous vehicles that can look around and move to communicate with observers. The eye can look left, right, up, down, and perform various movement patterns at different speeds to convey messages and intentions."
+  },
+  {
+    "type": "arm",
+    "description": "A robotic arm mounted on the top of autonomous vehicles with five joints (shoulder-spin, shoulder-upperarm, upperarm-forearm, forearm-hand, hand-finger) that can point, wave, and gesture to communicate with pedestrians and road users. The arm can rotate, extend, and open/close its hand to convey directional signals and interactive messages."
+  },
+  {
+    "type": "lightbar",
+    "description": "A horizontal lightbar installed on the front of autonomous vehicles with 16 controllable regions that can create dynamic light patterns. The lightbar uses binary signals to control which regions are illuminated (1) or dark (0), allowing it to convey directional signals and interactive messages."
+  }
+]

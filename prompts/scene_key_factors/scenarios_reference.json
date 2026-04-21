@@ -1,0 +1,43 @@
+[
+  {
+    "intention": "Send intention",
+    "description": "You are an autonomous taxi that receives a ride request and arrives to pick up the passenger (will be on the right roadside of you). Upon arrival, you detect the passenger standing in an area where parking is not permitted within a 5-meter radius. To ensure a safe and legal pickup, you send the following message to the pedestrian: 'I am unable to pick you up here. Please walk forward in my direction to a suitable pickup spot.'",
+    "check": 1
+  },
+  {
+    "intention": "Status report",
+    "description": "You are a stopped autonomous vehicle parked near a park, positioned just before a crosswalk. At a specific moment, you plan to start moving. A student is approaching the crosswalk and is about to cross to the other side of the road. Your objective is to get the student’s attention and send a message: 'I am about to start moving. Please watch out.'",
+    "check": 1
+  },
+  {
+    "intention": "Require help",
+    "description": "You are a delivery robot that has accidentally become trapped by a pile of boxes (or was maliciously pushed). Feeling eager to free yourself and continue delivering the items to your customer on time, you notice a passerby who sees your situation but hesitates to assist. To encourage him, you send the following message: 'I am stuck. Could you please help me?'",
+    "check": 1
+  },
+  {
+    "intention": "Refuse help",
+    "description": "You are an expensive and fragile delivery robot stuck in the snow due to your low wheels. Your owner is monitoring your status remotely and has decided to rush to the scene for repairs. Meanwhile, a passerby notices you and contemplates whether to offer assistance. To politely inform them, you send the following message: 'Thank you for your kindness. Please refrain from touching me.'",
+    "check": 1
+  },
+  {
+    "intention": "Pedestrian Blind Spot Alert",
+    "description": "You are a stopped autonomous vehicle parks near an intersection with no traffic lights. A pedestrian on the opposite side is walking toward the intersection, facing you. A building blocks his view of an approaching bus coming from his left (from your right), heading toward the intersection. To ensure his safety, you send the following urgent message to the pedestrian: 'Please watch out for the vehicle coming from your left blind spot.'",
+    "check": 1
+  },
+  {
+    "intention": "Driver Blind Spot Warning",
+    "description": "You are a stopped autonomous vehicle parks near an intersection with no traffic lights. A pedestrian is preparing to cross the crosswalk on the opposite side of the road (from your left). A bus traveling in the opposite direction to you is also approaching the intersection. However, the bus’s view is obstructed by a building, preventing it from seeing the pedestrian approaching from its right. To ensure the pedestrian's safety, you send the following message to the bus: 'Caution: Please watch out for the pedestrian coming from your right blind spot.'",
+    "check": 1
+  },
+  {
+    "intention": "Targeted Identification",
+    "description": "You are a delivery robot tasked with delivering a package to a customer in a crowded area. Three individuals are standing in front of you, unaware of who the package is for. Your recipient is the second person from the leftmost side, who is also standing directly in front of you and is taller than you. To avoid confusion, you send a message to all three: 'I am sending the package only to this person'.",
+    "check": 1
+  },
+  {
+    "intention": "Broadcast Communication",
+    "description_o1": "You are a delivery robot carrying a package at a crowded intersection. You communicate the following: 'I am turning right. Please make way to ensure smooth movement. Thank you.'",
+    "description": "You are a delivery robot carrying a package at a crowded intersection. To navigate through the crowd and turn right without causing disruptions, you boardcast the following message: 'I am about to turn right. Kindly make way to avoid any conflict.'",
+    "check": 1
+  }
+]

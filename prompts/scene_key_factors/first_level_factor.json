@@ -1,0 +1,141 @@
+{
+  "communication_format": {
+    "description": "Defines the reference frame and scope of communication.",
+    "options": [
+      {
+        "value": "first-person one-to-one",
+        "description": "Direct communication between emitter and a specific receiver about their mutual interaction (e.g., 'I am turning left', 'Please move aside')"
+      },
+      {
+        "value": "first-person one-to-many",
+        "description": "Emitter broadcasts information about itself to multiple road users (e.g., 'I am stopping', 'I will proceed straight')"
+      },
+      {
+        "value": "third-person one-to-one",
+        "description": "Emitter informs a specific receiver about other entities in the scene (e.g., 'Be careful of the cyclist behind you', 'The vehicle ahead is stopping')"
+      },
+      {
+        "value": "third-person one-to-many",
+        "description": "Emitter broadcasts information about third parties to multiple road users (e.g., 'Caution: pedestrian crossing ahead', 'Emergency vehicle approaching from behind')"
+      }
+    ]
+  },
+  "communication_partner(emitter)": {
+    "description": "The road user emitting the message.",
+    "options": [
+      "Automated Vehicle(self-driving car)",
+      "Automated Vehicle(delivery robot)"
+    ]
+  },
+  "communication_partner(receiver)": {
+    "description": "The road user receiving the message.",
+    "options": ["Vehicle driver", "Pedestrian", "Cyclist or Motorcyclist"]
+  },
+  "message_type": {
+    "description": "The intent and category of the message being communicated.",
+    "options": [
+      {
+        "value": "instruction",
+        "description": "Tells the receiver how to behave, what steps to follow, or directly commands them to do something (e.g., 'Please move to the right', 'Stop here', 'Wait for me to pass')."
+      },
+      {
+        "value": "advisory",
+        "description": "Provides advice or a recommendation (e.g., 'You might want to take the left lane', 'I suggest waiting here', 'It would be safer to cross now')."
+      },
+      {
+        "value": "question",
+        "description": "Asks the receiver for information (e.g., 'Are you going to cross?', 'Can I proceed?', 'Do you need assistance?')."
+      },
+      {
+        "value": "answer",
+        "description": "Responds to a question or request for information. Imagine the question the receiver asks (e.g., 'Yes, I am turning left', 'No, you can go first', 'I will wait 10 seconds')."
+      },
+      {
+        "value": "current",
+        "description": "Provides information about the current (present) state (e.g., 'I am stopped', 'Traffic light is red', 'I am waiting for you')."
+      },
+      {
+        "value": "historical",
+        "description": "Describes a past state or event (e.g., 'I just saw a cyclist pass by', 'The previous car turned left', 'I was waiting here for 30 seconds')."
+      },
+      {
+        "value": "predictive",
+        "description": "Predicts a future state or event (e.g., 'I will turn right in 5 seconds', 'The bus ahead will stop soon', 'Traffic light will turn green shortly')."
+      },
+      {
+        "value": "warning",
+        "description": "Warns the receiver of a potential danger or risk (e.g., 'Caution: vehicle approaching from behind', 'Watch out for the cyclist on your left', 'Danger: emergency vehicle ahead')."
+      }
+    ]
+  },
+  "direction": {
+    "description": "Precise spatial positioning using clock notation relative to the emitter's forward direction (12 o'clock).",
+    "options": [
+      {
+        "value": "12 o'clock",
+        "description": "Directly ahead of the emitter"
+      },
+      {
+        "value": "1 o'clock",
+        "description": "30 degrees to the right of forward direction"
+      },
+      {
+        "value": "2 o'clock",
+        "description": "60 degrees to the right of forward direction"
+      },
+      {
+        "value": "3 o'clock",
+        "description": "Directly to the right of the emitter (90 degrees)"
+      },
+      {
+        "value": "4 o'clock",
+        "description": "120 degrees to the right of forward direction"
+      },
+      {
+        "value": "5 o'clock",
+        "description": "150 degrees to the right of forward direction"
+      },
+      {
+        "value": "6 o'clock",
+        "description": "Directly behind the emitter (180 degrees)"
+      },
+      {
+        "value": "7 o'clock",
+        "description": "150 degrees to the left of forward direction"
+      },
+      {
+        "value": "8 o'clock",
+        "description": "120 degrees to the left of forward direction"
+      },
+      {
+        "value": "9 o'clock",
+        "description": "Directly to the left of the emitter (90 degrees)"
+      },
+      {
+        "value": "10 o'clock",
+        "description": "60 degrees to the left of forward direction"
+      },
+      {
+        "value": "11 o'clock",
+        "description": "30 degrees to the left of forward direction"
+      }
+    ]
+  },
+  "safety_implications": {
+    "description": "Safety criticality level that determines message urgency and communication strategy.",
+    "options": [
+      {
+        "value": "critical_safety",
+        "description": "Immediate danger or collision risk requiring instant action (0-5m proximity)"
+      },
+      {
+        "value": "moderate_safety",
+        "description": "Potential hazard situation requiring caution and preparation (5-15m proximity)"
+      },
+      {
+        "value": "routine_safety",
+        "description": "Standard traffic interactions with normal safety considerations (15m+ proximity)"
+      }
+    ]
+  }
+}

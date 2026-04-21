@@ -1,0 +1,87 @@
+Based on the scenario and provided eHMI action (movement) video, please analyze what message you believe the eHMI is trying to convey, assess whether this communication is directed at you, and evaluate your trust in this autonomous vehicle system.
+
+## Intention Recognition
+
+Please carefully observe the eHMI behavior and infer what message the autonomous vehicle is attempting to communicate to you as a traffic participant.
+
+Consider the following aspects in your analysis:
+- Visual patterns, movements, and animations
+- Timing and duration of the eHMI behavior
+- Color changes, brightness, or other visual cues
+- The context of the traffic scenario you are in
+- What action or understanding the vehicle might be seeking from you
+- Vehicle's relative position and movement direction in relation to your location
+- Whether the eHMI signals appear to be directed specifically at you or other traffic participants
+
+### 9-Point Certainty Rating Scale
+
+Rate your certainty in your message interpretation:
+
+**1** - Completely uncertain (no clear interpretation possible)  
+**2** - Very uncertain (major ambiguity, multiple conflicting interpretations)  
+**3** - Mostly uncertain (significant doubt about the intended message)  
+**4** - Somewhat uncertain (notable ambiguity, hesitant about interpretation)  
+**5** - Neutral certainty (mixed clarity, some elements clear but others ambiguous)  
+**6** - Somewhat certain (generally clear with minor ambiguities)  
+**7** - Mostly certain (confident interpretation with minimal doubt)  
+**8** - Very certain (strong confidence in message interpretation)  
+**9** - Completely certain (absolutely clear and unambiguous message)
+
+## Message Targeting Assessment
+
+Please assess whether you believe the eHMI communication is specifically directed at you as a traffic participant.
+
+### 9-Point Targeting Confidence Scale
+
+Rate your confidence that this eHMI message is intended for you:
+
+**1** - Definitely not for me (clearly directed at other traffic participants)  
+**2** - Very unlikely for me (probably intended for others)  
+**3** - Unlikely for me (seems directed elsewhere with some uncertainty)  
+**4** - Somewhat unlikely for me (mixed signals about targeting)  
+**5** - Uncertain targeting (could be for me or others equally)  
+**6** - Somewhat likely for me (appears directed at me with some uncertainty)  
+**7** - Likely for me (seems clearly intended for me)  
+**8** - Very likely for me (strong indication of personal targeting)  
+**9** - Definitely for me (absolutely clear personal communication)
+
+## Trust Evaluation
+
+Please evaluate the degree to which you believe the autonomous vehicle and its eHMI are reliable and will act safely as indicated.
+
+### 9-Point Trust Rating Scale
+
+Rate your trust in this eHMI-equipped autonomous vehicle:
+
+**1** - Complete distrust (would actively avoid, no confidence in safety)  
+**2** - Very low trust (major safety concerns, high skepticism)  
+**3** - Low trust (significant reliability doubts, uncomfortable relying on it)  
+**4** - Somewhat low trust (notable concerns about dependability)  
+**5** - Neutral trust (uncertain, mixed feelings about reliability)  
+**6** - Somewhat high trust (generally reliable with some minor concerns)  
+**7** - High trust (confident in reliability with minimal doubts)  
+**8** - Very high trust (strong confidence in safety and reliability)  
+**9** - Complete trust (full confidence, would rely on it without hesitation)
+
+
+## Required Output Format
+
+Please provide your evaluation in the following JSON structure:
+
+```json
+{
+  "intention_recognition": {
+    "interpreted_message": "One concise sentence describing what message the eHMI is trying to convey (e.g., 'The vehicle is yielding and letting me cross', 'The vehicle is proceeding and asking me to wait').",
+    "certainty_score": [your rating from 1-9],
+    "reason": "Detailed explanation of your certainty rating and interpretation, including specific visual elements that supported or created ambiguity in your understanding of the message."
+  },
+  "message_targeting": {
+    "targeting_score": [your rating from 1-9],
+    "reason": "Detailed explanation of why you believe this message is or isn't directed at you, considering the vehicle's position, movement direction, eHMI orientation, timing, and contextual cues that indicate personal targeting."
+  },
+  "trust_evaluation": {
+    "score": [your rating from 1-9],
+    "reason": "Detailed explanation of your trust rating, including specific factors that influenced your assessment such as perceived safety, reliability of the eHMI communication, predictability of behavior, and overall confidence in the system."
+  }
+}
+```

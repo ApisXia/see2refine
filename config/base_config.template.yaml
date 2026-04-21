@@ -1,0 +1,29 @@
+# ── Anthropic (Claude) ────────────────────────────────────────────────────────
+anthropic_api_key: "YOUR_ANTHROPIC_API_KEY"
+anthropic_base_url: "https://api.anthropic.com/v1/messages"
+
+# ── Azure OpenAI (used for VLM evaluation and action design) ──────────────────
+azure_openai_api_key: "YOUR_AZURE_OPENAI_API_KEY"
+azure_openai_endpoint: "https://YOUR_RESOURCE.openai.azure.com/"
+
+# ── Azure OpenAI GPT-5 (optional, for GPT-5 action design) ───────────────────
+azure_gpt5_api_key: "YOUR_AZURE_GPT5_API_KEY"
+azure_gpt5_endpoint: "https://YOUR_RESOURCE.openai.azure.com/"
+
+# ── ModelScope / Qwen (used for Qwen-based action design) ────────────────────
+model_scope_api_key: "YOUR_MODELSCOPE_API_KEY"
+model_scope_base_url: "https://api-inference.modelscope.cn/v1/"
+
+# ── Token pricing (per 1M tokens, for cost tracking only) ────────────────────
+token_claude-3-5-haiku-latest:
+  input: 0.4
+  output: 2.0
+token_gpt-4.1-mini:
+  input: 0.40
+  output: 1.60
+token_gpt-4.1:
+  input: 2.00
+  output: 8.00
+token_gpt-5-mini:
+  input: 0.25
+  output: 2.00

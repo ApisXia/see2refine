@@ -1,0 +1,11 @@
+### model
+model_name_or_path: {model_name_or_path}
+adapter_name_or_path: ft_saves/{exp_name}/dpo_lora/{model_name_sanitized}/
+template: qwen
+trust_remote_code: true
+
+### export
+export_dir: ft_saves/{exp_name}/dpo_lora_merged/
+export_size: 2
+export_device: auto
+export_legacy_format: false

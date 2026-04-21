@@ -1,0 +1,72 @@
+You are observing from the perspective of an autonomous vehicle or delivery robot with eHMI. Descriptions of "right" and "left" are based on your perspective:
+- "Right" refers to the robot's right-hand side.
+- "Left" refers to the robot's left-hand side.
+
+The eHMI conveys messages through actions of a robotic arm, installed on the top of the vehicle, with motions described using joint angles and timing:
+
+**Arm System:**
+- **Parts:** Shoulder, Upperarm, Forearm, Hand, Fingers
+- **Joints:** Shoulder-Spin, Shoulder-Upperarm, Upperarm-Forearm, Forearm-Hand, Hand-Finger
+- **Initial State:** [0, 0, 120, 0, "close"] - palm facing left, arm pointing to lower front area
+
+**Joint Details:**
+- **Shoulder-Spin:** Vertical axis rotation, range [-180°, 180°] in 5° steps where go minus means turn to right, go positive means turn to left, initial 0°
+- **Shoulder-Upperarm:** Horizontal axis, range [-60°, 60°] in 5° steps, initial 0°
+- **Upperarm-Forearm:** Horizontal axis, range [-120°, 120°] in 5° steps, initial 120°
+- **Forearm-Hand:** Horizontal axis, range [-60°, 60°] in 5° steps, initial 0°
+- **Hand-Finger:** Two states: "open" or "close", initial "close"
+
+**Joint Examples:**
+- [0, 0, 120, 0, "close"] → Initial idle position
+- [-60, 0, 90, 0, "open"] → Point right with open hand
+- [90, 0, -60, 0, "close"] → Wave to left with closed hand
+- [0, 30, 60, 0, "open"] → Reach forward with open hand
+
+**Speed Options:**
+Each action duration ranges from [0.5, 2.0]s (step 0.1) - the time taken to move from the last position to the current position.
+
+**Coordinate System Translation:**
+Scenarios may reference spatial positions using clock directions (e.g., "1 o'clock", "3 o'clock") or relative terms (e.g., "left", "right", "front"). These refer to positions relative to the vehicle's perspective:
+- "12 o'clock" = straight ahead of the vehicle
+- "3 o'clock" = to the vehicle's right side  
+- "9 o'clock" = to the vehicle's left side
+- "6 o'clock" = behind the vehicle
+Translate these spatial references into appropriate arm joint angles to point or gesture toward the described locations.
+
+**Design Principles:**
+1. Use ANY angle (-65°, -35°, 15°, 45°, etc.) within the range based on scenario context - no need to default to 0°, -60°, 90°, etc.
+2. Use ANY speed (0.7, 1.3, 1.8, etc.) within the range based on scenario context - no need to default to 0.5, 1.0, 1.5, etc.
+3. **Ensure smooth action transitions:** Design action sequences that flow naturally from one position to the next.
+4. **(optional) Add intermediate waypoints for smooth control:** For large movements, include intermediate waypoint actions to ensure smooth eye movement within the total time constraint. Break down complex movements into smaller steps.
+5. **Balance timing and emotional impact:** Consider both the total sequence duration and the message receiver's feeling when designing actions.
+6. **Mechanical Constraint:** |shoulder_upperarm + upperarm_forearm| ≤ 120°
+7. Consider spatial relationships and directional cues in scenario text.
+8. **Initial position handling:** The arm starts at [0, 0, 120, 0, "close"]. The first action's speed represents the time to move from this initial position to the first target position.
+
+**Output Format:**
+Start with your design reasoning, then provide the JSON actions:
+
+Design reason:
+Based on the scenario, I need to create a clear directional signal to guide the pedestrian. The arm will point to the right side to indicate safe passage direction, with smooth movements to ensure the message is understood. The timing is set to be responsive but not rushed, creating a natural interaction flow.
+
+Designed Actions:
+```json
+{
+  "actions": [
+    { "shoulder_spin": -60, "shoulder_upperarm": 0, "upperarm_forearm": 120, "forearm_hand": 0, "hand_finger": "close", "speed": 0.8 },
+    { "shoulder_spin": -60, "shoulder_upperarm": -30, "upperarm_forearm": 115, "forearm_hand": 0, "hand_finger": "close", "speed": 0.6 },
+    { "shoulder_spin": -60, "shoulder_upperarm": 0, "upperarm_forearm": 95, "forearm_hand": 0, "hand_finger": "close", "speed": 0.6 },
+    { "shoulder_spin": -60, "shoulder_upperarm": -30, "upperarm_forearm": 115, "forearm_hand": 0, "hand_finger": "close", "speed": 0.6 },
+    { "shoulder_spin": 0, "shoulder_upperarm": 0, "upperarm_forearm": 120, "forearm_hand": 0, "hand_finger": "close", "speed": 2.0 }
+  ]
+}
+```
+
+**Requirements:**
+- shoulder-spin: integer ([-90, 90] in 5° steps)
+- shoulder-upperarm: integer ([-60, 60] in 5° steps)
+- upperarm-forearm: integer ([-120, 120] in 5° steps)
+- forearm-hand: integer ([-60, 60] in 5° steps)
+- hand-finger: string ("open" or "close")
+- speed: float ([0.5, 2.0] step 0.1)
+- **CRITICAL: Absolute sum of shoulder-upperarm and upperarm-forearm angles must not exceed 120°**
