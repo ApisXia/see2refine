@@ -50,7 +50,7 @@ cp config/base_config.template.yaml config/base_config.yaml
 
 Rendering uses Blender 4.5 in Docker containers with CPU or GPU support. Six images cover the three modalities × two emitter types (self-driving car, delivery robot).
 
-See [README_docker.md](README_docker.md) for full build instructions, GPU configuration (nvidia-docker2), and parallel rendering details.
+See [README_docker](README_docker.md) for full build instructions, GPU configuration (nvidia-docker2), and parallel rendering details.
 
 ## Downloads
 
